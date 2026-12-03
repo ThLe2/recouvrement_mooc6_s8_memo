@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aide-mémoire — MOOC 6 Successions</title>
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.enc.okb{background:#F1F8F3;border-left-color:var(--ok)}.enc.okb .t{color:var(--ok)}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div,.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.5px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.tri .h,.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left;vertical-align:top}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+td.n{text-align:right;white-space:nowrap}
+b,strong{color:var(--vert)}
+button{font-family:inherit}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--prune);color:#fff;border:0;border-radius:8px;padding:11px 20px;font-weight:700;font-size:15px;cursor:pointer}
+.btn:hover{background:var(--prune-fonce)}
+.btn.sec{background:#fff;color:var(--prune);border:2px solid var(--prune)}
+.btn:disabled{background:#B9A9B4;cursor:default}
+.btn.valide{background:var(--ok)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 6px}
+.score{font-weight:800;color:var(--prune-fonce);font-size:17px}
+.fige{pointer-events:none}
+.mail{background:#fff;border:1px solid var(--filet);border-radius:8px;font-size:14.8px;margin:12px 0}
+.mail .tete{background:var(--prune-clair);padding:8px 14px;border-radius:8px 8px 0 0;font-size:13.5px;color:var(--prune-fonce)}
+.mail .corps{padding:12px 16px}
+textarea{width:100%;min-height:90px;font-family:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--filet);border-radius:8px}
+textarea:disabled{background:#F7F2F5}
+.modele{display:none}
+.modele.vu{display:block}
+.coche label{display:block;padding:4px 0;cursor:pointer}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:640px){.duo,.tri{grid-template-columns:1fr}h1{font-size:22px}}
+
+.flux{display:flex;flex-direction:column;align-items:center;gap:0;margin:18px 0}
+.flux .b{background:#fff;border:1.5px solid var(--filet);border-radius:10px;padding:12px 16px;width:100%;max-width:640px;font-size:14.6px}
+.flux .b.q{background:#FCF8F0;border-color:#E8D3A6}
+.flux .b.a{background:var(--prune-clair);border-color:#E2C3D7}
+.flux .b.r{background:#FBF4F4;border-color:#E7C2C2}
+.flux .b .h{font-weight:800;color:var(--prune-fonce);font-size:13.5px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.flux .f{color:var(--accent);font-size:20px;line-height:1;padding:4px 0}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:640px}
+.lbl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.lbl.oui{color:var(--ok)}.lbl.non{color:var(--ko)}
+.ref{font-size:12.5px;color:var(--gris-moyen);margin-top:4px}
+dl.lex{margin:0}dl.lex dt{font-weight:800;color:var(--prune-fonce);margin-top:14px}dl.lex dd{margin:2px 0 0 0}
+@media(max-width:640px){.branches{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">MOOC 6 · Successions <span>/</span> Clôture</div><h1>Aide-mémoire</h1><p class="sous">L'essentiel des successions côté créancier</p>
+</div></header>
+<div class="wrap">
+<h2><span class="num">1 ·</span>Les délais et les pièces</h2>
+<div class="carte"><table><thead><tr><th>Démarche</th><th>Délai</th><th>Acte ou pièce</th></tr></thead><tbody>
+<tr><td>Déclarer le sinistre à l'assureur emprunteur</td><td><b>Sans attendre</b> (prescription de 2 ans)</td><td>Acte de décès, décompte arrêté au jour du décès</td></tr>
+<tr><td>Résilier la location</td><td><b>Sans attendre</b> : les loyers courent</td><td>Notification écrite avec preuve de réception</td></tr>
+<tr><td>Sommer un héritier de prendre parti</td><td>À partir de <b>4 mois</b> après le décès</td><td>Acte de commissaire de justice, un par héritier</td></tr>
+<tr><td>Réponse de l'héritier sommé</td><td><b>2 mois</b>, prolongeables par le juge</td><td>Silence : acceptant pur et simple</td></tr>
+<tr><td>Exécuter un titre obtenu contre le défunt</td><td><b>8 jours</b> après signification</td><td>Signification du titre à l'héritier</td></tr>
+<tr><td>Déclarer en cas d'acceptation à concurrence de l'actif net</td><td><b>15 mois</b> après la publicité nationale</td><td>Lettre recommandée au domicile élu, avec titre et décompte</td></tr>
+<tr><td>Option des héritiers</td><td><b>10 ans</b> après le décès</td><td>Au-delà : réputé renonçant</td></tr>
+<tr><td>Savoir s'il existe un testament</td><td>Dès l'ouverture du dossier</td><td>Interrogation du FCDDV par un notaire</td></tr>
+<tr><td>Établir les héritiers et leurs parts</td><td>Dès que possible</td><td>Acte de notoriété</td></tr>
+</tbody></table></div>
+<h2><span class="num">2 ·</span>Ce que vous recouvrez, selon l'option</h2>
+<div class="carte"><table><thead><tr><th>Option de l'héritier</th><th>Ce que vous pouvez recouvrer</th><th>Ce que vous devez faire</th></tr></thead><tbody>
+<tr><td><b>Acceptation pure et simple</b></td><td>Sa part de la dette, sur tous ses biens</td><td>Poursuivre sur titre : signification + 8 jours</td></tr>
+<tr><td><b>Actif net</b></td><td>Sa part, dans la limite de ce qu'il reçoit, en concours avec les autres déclarants</td><td>Déclarer dans les 15 mois, le plus tôt possible</td></tr>
+<tr><td><b>Renonciation</b></td><td>Rien auprès de lui</td><td>Ne pas le relancer ; vérifier s'il a des descendants</td></tr>
+<tr><td><b>Pas encore d'option</b></td><td>—</td><td>Sommation à partir de 4 mois</td></tr>
+</tbody></table>
+<p>Dans tous les cas, la dette <b>se divise</b> entre les héritiers, chacun pour sa part, sauf solidarité stipulée, sûreté réelle ou dette indivisible.</p></div>
+<h2><span class="num">3 ·</span>Les pistes indépendantes de la succession</h2>
+<div class="carte"><ul>
+<li><b>Assurance décès emprunteur</b> : la première vérification, selon la quotité (100 %, ou 50 % sur chaque tête).</li>
+<li><b>Co-emprunteur</b> : tenu sur son propre engagement ; pour le tout si la solidarité est stipulée.</li>
+<li><b>Caution</b> : reste tenue ; si elle décède, ses héritiers ne répondent que des dettes nées avant son décès.</li>
+<li><b>Hypothèque</b> : paiement sur le prix du bien ; elle échappe à l'extinction faute de déclaration.</li>
+<li><b>Véhicule loué</b> : hors succession ; le détenteur peut le restituer, héritier ou non.</li>
+</ul></div>
+<h2><span class="num">4 ·</span>Les dix réflexes</h2>
+<div class="carte"><ol>
+<li>Le décès n'efface pas la dette : on n'ouvre jamais un dossier « décédé » en le clôturant.</li>
+<li>Vérifiez l'assurance décès avant tout.</li>
+<li>Le contrat de location ne s'arrête pas au décès : résiliez et récupérez vite.</li>
+<li>Quatre mois, puis sommation de prendre parti : deux mois de réponse, et le silence vaut acceptation.</li>
+<li>Dix ans sans option, et l'héritier est réputé renonçant : un dossier qui dort est un dossier perdu.</li>
+<li>Titre exécutoire contre le défunt : signification, puis huit jours.</li>
+<li>Quinze mois pour déclarer en cas d'actif net, sous peine d'extinction.</li>
+<li>Déclarez vite : l'ordre des déclarations vaut rang.</li>
+<li>La dette se divise, la renonciation la déplace : vérifiez si le renonçant a des enfants.</li>
+<li>Une sûreté sauve tout : hypothèque, co-emprunteur, caution.</li>
+</ol>
+<div class="enc al"><span class="t">Avant de passer en perte</span>Leviers épuisés, chaque étape documentée, statut du dossier et du véhicule mis à jour dans l'outil. Une succession vacante appelle un curateur, pas un classement immédiat.</div></div>
+
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</div>
+</body></html>
